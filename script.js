@@ -124,7 +124,7 @@
                 const payload = { contents: chatHistory };
                 // La clave API se deja vacía aquí por seguridad en un entorno de producción.
                 // El entorno se encargará de añadirla.
-                const apiKey = "AIzaSyDUft77jEIeTBaVkU97ME04PeXFysJQVEc";
+                const apiKey = "";
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
                 
                 const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -288,4 +288,5 @@
         sendButton.addEventListener('click', () => handleUserInput(userInput.value.trim()));
         userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleUserInput(userInput.value.trim()); } });
         clearChatButton.addEventListener('click', startNewChat);
+
         window.onload = startNewChat;
