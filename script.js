@@ -124,8 +124,8 @@
                 const payload = { contents: chatHistory };
                 // La clave API se deja vacía aquí por seguridad en un entorno de producción.
                 // El entorno se encargará de añadirla.
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const apiKey = "";// agregar clave API Aca
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;// motor IA
                 
                 const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
                 if (!response.ok) throw new Error(`API Error: ${response.status}`);
@@ -290,3 +290,4 @@
         clearChatButton.addEventListener('click', startNewChat);
 
         window.onload = startNewChat;
+
